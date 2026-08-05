@@ -1,9 +1,21 @@
-const TrackerProducts = ({ data, handleDelete, setIsEdit, setEditData, searchInput }) => {
+const TrackerProducts = ({ setlimit,limit, handlePagination, page, data, handleDelete, setIsEdit, setEditData, searchInput }) => {
     return (
         <div className="trackerproducts-container">
-            <h1>Products</h1>
+            <p style={{ display: 'flex', gap: '1rem' }}>
+                <h1>Products</h1>
+                <button onClick={() => handlePagination('prev')}>prev  </button>{page}
+                <button onClick={() => handlePagination('next')}>next</button>
+                <input type="number" placeholder="page limit" value={limit} onChange={(e) => {
+                    let limit: any = e.target.value
+                    let applylimit = limit > 0
+                    if (applylimit) {
+                        setlimit(limit)
+                    }
+
+                }} defaultValue={5} />
+            </p>
             {
-                data.length > 0 ?
+                data?.data?.length > 0 ?
                     <table>
                         <thead>
                             <tr>
@@ -17,9 +29,7 @@ const TrackerProducts = ({ data, handleDelete, setIsEdit, setEditData, searchInp
                         </thead>
                         <tbody>
                             {
-                                data && data.filter((f) => {
-                                    return searchInput.length > 0 ? JSON.stringify(f).toLocaleLowerCase().includes(searchInput) : f
-                                }).map((v: any) => {
+                                data && data.data.map((v: any) => {
                                     return (
                                         <tr key={v.id}>
                                             <td>{v.id}</td>
@@ -38,7 +48,7 @@ const TrackerProducts = ({ data, handleDelete, setIsEdit, setEditData, searchInp
 
                         </tbody>
                     </table>
-                    : <div style={{height:"100%",display:'flex',alignItems:'center',justifyContent:'center'}}><h2>No Data</h2></div>
+                    : <div style={{ height: "100%", display: 'flex', alignItems: 'center', justifyContent: 'center' }}><h2>No Data</h2></div>
             }
 
         </div>

@@ -1,8 +1,6 @@
-import axios from "axios"
 import { useEffect, useState } from "react"
 
 const initialState = {
-    id: null,
     name: "",
     category: "",
     price: 0,
@@ -15,7 +13,6 @@ const AddProduct = ({ handleSubmit, isEdit, editData, setEditData }) => {
     useEffect(() => {
         if (editData) {
             setInputs({
-                id: editData.id,
                 name: editData.name,
                 category: editData.category,
                 price: editData.price,
@@ -32,7 +29,7 @@ const AddProduct = ({ handleSubmit, isEdit, editData, setEditData }) => {
                 e.preventDefault(), handleSubmit(inputs), setEditData(null), setInputs(initialState);
             }}>
                 <div>
-                    <input type="number" id="id" name="id" value={inputs.id || ""} placeholder="ID" onChange={(e) => setInputs(({ ...inputs, [e.target.name]: e.target.value }))} required />
+                    <input type="number" id="id" name="id" value={inputs.id || ""} placeholder="ID" readOnly />
                     <input type="text" id="name" name="name" value={inputs.name || ""} placeholder="name" onChange={(e) => setInputs(({ ...inputs, [e.target.name]: e.target.value }))} required />
                     <input type="text" id="category" name="category" value={inputs.category || ""} placeholder="category" onChange={(e) => setInputs(({ ...inputs, [e.target.name]: e.target.value }))} required />
                     <input type="number" id="price" name="price" value={inputs.price || ""} placeholder="price" onChange={(e) => setInputs(({ ...inputs, [e.target.name]: e.target.value }))} required />
